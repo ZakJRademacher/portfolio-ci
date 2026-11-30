@@ -1,4 +1,4 @@
-# portfolio-ci
+# Portfolio CI
 
 Reusable GitHub Actions workflows shared by the repos in my portfolio. Each repo calls the checks it needs with a few lines of YAML, and the logic lives here, tested and pinned.
 
