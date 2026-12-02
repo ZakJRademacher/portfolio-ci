@@ -4,7 +4,7 @@ Reusable GitHub Actions workflows shared by the repos in my portfolio. Each repo
 
 | Workflow | What it checks | Use it in |
 | --- | --- | --- |
-| [`attribution.yml`](#attribution) | No commit credits an AI tool as co-author or author | Every repo |
+| [`attribution.yml`](#attribution) | Commits name me as author, not the AI assistant I worked with | Every repo |
 | [`site-quality.yml`](#site-quality) | Broken links, social preview tags, Lighthouse scores | Repos with a live site |
 | [`hygiene.yml`](#hygiene) | Merged or stale branches; the README opens with a screenshot and a live link | Every repo |
 | [`release.yml`](#release) | On a `v*` tag, publishes a GitHub Release from that version's CHANGELOG section | Repos that ship versions |
@@ -46,6 +46,8 @@ uses: ZakJRademacher/portfolio-ci/.github/workflows/attribution.yml@<commit-sha>
 
 ## attribution
 
+I use AI coding assistants to help write and review code. I decide what gets built, read every change and run the tests before committing, so I am the author of record and the commit history stays consistent. This check enforces that convention. It does not hide that I use AI: my READMEs say so where it matters.
+
 Fails if any commit in a push or pull request:
 
 - has a `Co-Authored-By:` line naming Claude or Anthropic
@@ -76,7 +78,7 @@ jobs:
 | --- | --- | --- |
 | `full-history` | `false` | Scan every commit reachable from any branch or tag |
 
-The status check is named **`attribution / scan`**. My repos allow direct pushes to `main` and don't require pull requests, so this check is a **backstop**. It reports a bad commit after it lands, and then you rewrite history. The real block is the local git guard, which refuses the commit before it is made. Pull requests from forks get a read-only token and no secrets, and the scan only reads commit metadata. It never runs code from the PR.
+The status check is named **`attribution / scan`**. My repos allow direct pushes to `main` and don't require pull requests, so this check is a **backstop**. It reports a bad commit after it lands. I correct the convention going forward rather than rewriting published history. The real block is the local git guard, which refuses the commit before it is made. Pull requests from forks get a read-only token and no secrets, and the scan only reads commit metadata. It never runs code from the PR.
 
 ## site-quality
 
