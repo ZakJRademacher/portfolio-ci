@@ -46,7 +46,7 @@ uses: ZakJRademacher/portfolio-ci/.github/workflows/attribution.yml@<commit-sha>
 
 ## attribution
 
-I use AI coding assistants to help write and review code. I decide what gets built, read every change and run the tests before committing, so I am the author of record and the commit history stays consistent. This check enforces that convention. It does not hide that I use AI: my READMEs say so where it matters.
+I use AI coding assistants to help write and review code. I decide what gets built, read every change and run the tests before committing, so I am the author of record and the commit history stays consistent. This check enforces that convention.
 
 Fails if any commit in a push or pull request:
 
